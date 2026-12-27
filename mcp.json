@@ -3,7 +3,19 @@
   "mcpServers": {
     "justonce": {
       "type": "streamable-http",
-      "url": "https://mcp.justonce.ai/"
+      "url": "https://mcp.justonce.ai/",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.justonce.ai/authorize",
+            "tokenUrl": "https://mcp.justonce.ai/oauth/token",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -59,7 +59,7 @@ Once connected, the assistant can:
 - **Travel in time** — `get_as_of`, `get_memory_history` (bitemporal: what was true, and when you knew it)
 - **Walk the graph** — `get_relationships` (flat edges, or a multi-hop walk with `depth`), `find_related_entities` (list entities, or verify one value with `name`)
 - **Files & documents** — `store_document`, `fetch_document`, `request_upload_link`
-- **Shared spaces** — `list_shared_spaces`, `open_shared_space`, `close_shared_space`, `list_space_memories`, `share_memories` (`action` share / unshare)
+- **Shared spaces** — `list_shared_spaces`, `open_shared_space`, `close_shared_space`, `list_space_memories`, `share_memories` (`action` share / unshare), `space_membership` (`action` join / accept / decline / leave / remove)
 
 Every tool carries `readOnlyHint` / `destructiveHint` annotations so clients can ask before anything is changed or erased. `forget_memory` is permanent.
 
@@ -71,6 +71,8 @@ Your personal vault is private and is never shared. A **shared space** is a sepa
 - **Three roles, nothing to configure.** Owner, Editor and Viewer.
 - **Works across assistants.** Each member connects their own Claude, ChatGPT or Cursor. When someone asks their assistant a question, `search_memories` also returns hits from the shared spaces they belong to, each carrying a `shared` block that says which space it came from and who shared it — so the assistant attributes it correctly instead of presenting it as the user's own.
 - **Roles decide who edits.** Owners and Editors can change a shared memory; Viewers can only read it. Remove a memory from a space, or close the space, and it stops being visible to the other members.
+- **You decide who gets in.** Inviting someone, making a join code, joining and sharing a memory are finished by a person in the JustOnce app. Leaving a space, removing a member and unsharing take effect straight away.
+- **A space can end by itself.** Set an end date and nobody can read what was shared there afterwards. Once someone else has joined, that date can't be changed.
 
 Typical uses: a team giving every member's AI the same architecture decisions, conventions and runbooks; a contractor or agency holding a client's stack and preferences in a space that is closed when the engagement ends; a maintainer sharing project context with contributors without exposing anything personal.
 
