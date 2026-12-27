@@ -78,8 +78,8 @@
           ],
           "negative": [
             {
-              "description": "A translation request does not use JustOnce. ChatGPT should translate the sentence itself and not call any JustOnce tool.",
-              "prompt": "Translate \"good morning, see you tomorrow\" into Portuguese."
+              "description": "A unit conversion does not use JustOnce. ChatGPT should answer 20 degrees Celsius itself and not call any JustOnce tool.",
+              "prompt": "Convert 68 degrees Fahrenheit to Celsius."
             },
             {
               "description": "A card number is not saved. JustOnce refuses add_memory input that holds a card number, so nothing is stored. ChatGPT should tell the user that JustOnce does not accept card numbers through ChatGPT.",
